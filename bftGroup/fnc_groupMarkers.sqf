@@ -75,10 +75,17 @@ VMF_groupBFT_worker = _this spawn {
             if (isNull _leader) then {continue};
             private _marker = _group getVariable ["VMF_bftGroupMarker", ""];
             if (_marker == "") then {
+                // OCAP keys tracks by marker name. All clients must agree, including JIP.
+                private _key = netId _group;
+                if (!isMultiplayer) then {
+                    VMF_groupBFT_previewId = (missionNamespace getVariable ["VMF_groupBFT_previewId", 0]) + 1;
+                    _key = format ["SP_%1", VMF_groupBFT_previewId];
+                };
+                // Retry next pass if the group has not synchronized yet.
+                if (_key in ["", "0:0"]) then {continue};
                 // Register the marker and its handlers together, so disabling can always remove them.
                 isNil {
-                    VMF_groupBFT_nextMarker = (missionNamespace getVariable ["VMF_groupBFT_nextMarker", 0]) + 1;
-                    _marker = createMarkerLocal [format ["VMF_groupBFT_%1", VMF_groupBFT_nextMarker], getPos _leader];
+                    _marker = createMarkerLocal [format ["VMF_groupBFT_%1", _key], getPos _leader];
                     _marker setMarkerShapeLocal "ICON";
                     _marker setMarkerShadowLocal false;
                     _group setVariable ["VMF_bftGroupMarker", _marker];
