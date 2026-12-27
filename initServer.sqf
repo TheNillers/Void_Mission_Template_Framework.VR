@@ -1,3 +1,6 @@
+// OCAP interval in seconds and maximum distance from the group leader.
+[1, 100] spawn VMF_fnc_groupMarkersServer;
+
 [missionNamespace getVariable ["invSwapLogic", objNull]] call VMF_fnc_invSwapCapture;
 
 VMF_resync_fnc_zeusRequest = compileFinal preprocessFileLineNumbers "custom\aceResync\zeusRequest.sqf";

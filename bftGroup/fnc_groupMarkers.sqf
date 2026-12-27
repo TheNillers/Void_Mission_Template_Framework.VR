@@ -75,7 +75,7 @@ VMF_groupBFT_worker = _this spawn {
             if (isNull _leader) then {continue};
             private _marker = _group getVariable ["VMF_bftGroupMarker", ""];
             if (_marker == "") then {
-                // OCAP keys tracks by marker name. All clients must agree, including JIP.
+                // Stable client names also support servers without OCAP exclusions.
                 private _key = netId _group;
                 if (!isMultiplayer) then {
                     VMF_groupBFT_previewId = (missionNamespace getVariable ["VMF_groupBFT_previewId", 0]) + 1;
@@ -85,7 +85,7 @@ VMF_groupBFT_worker = _this spawn {
                 if (_key in ["", "0:0"]) then {continue};
                 // Register the marker and its handlers together, so disabling can always remove them.
                 isNil {
-                    _marker = createMarkerLocal [format ["VMF_groupBFT_%1", _key], getPos _leader];
+                    _marker = createMarkerLocal [format ["VMF_BFT_GROUP_%1", _key], getPos _leader];
                     _marker setMarkerShapeLocal "ICON";
                     _marker setMarkerShadowLocal false;
                     _group setVariable ["VMF_bftGroupMarker", _marker];
@@ -107,16 +107,9 @@ VMF_groupBFT_worker = _this spawn {
             _marker setMarkerColorLocal _markerColor;
             _marker setMarkerTextLocal _markerLabel;
 
-            private _positions = [];
-            {
-                if (_leader distance _x <= _maxDistance) then {
-                    _positions pushBackUnique ((getPos _x) select [0, 2]);
-                };
-            } forEach units _group;
-            if (_positions isNotEqualTo []) then {
-                private _sum = [0, 0];
-                {_sum = _sum vectorAdd _x} forEach _positions;
-                _marker setMarkerPosLocal (_sum vectorMultiply (1 / count _positions));
+            private _position = [_group, _maxDistance] call VMF_fnc_groupMarkerPosition;
+            if (_position isNotEqualTo []) then {
+                _marker setMarkerPosLocal _position;
                 _marker setMarkerAlphaLocal 1;
             };
         } forEach _eligible;
