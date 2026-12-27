@@ -83,7 +83,7 @@ if !(missionNamespace getVariable ["VMF_teamBFT_activeLoop",false]) then {
 			private _marker = _unit getVariable ["VMF_teamBFTMarker",""];
 
 			if (_marker == "") then {
-				_marker = createMarkerLocal [str(_unit),position _unit];
+				_marker = createMarkerLocal ["VMF_BFT_TEAM_" + str _unit, position _unit];
 
 				_marker setMarkerShapeLocal "ICON";
 				_marker setMarkerTypeLocal "mil_triangle";

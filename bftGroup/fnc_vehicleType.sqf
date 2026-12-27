@@ -22,8 +22,6 @@ Returns:
 Author:
     Scofer
 ---------------------------------------------------------------------------- */
-if !(hasInterface) exitWith {};
-
 params [
 	["_vehicle",objNull,[objNull]]
 ];

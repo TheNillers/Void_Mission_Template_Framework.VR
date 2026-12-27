@@ -18,7 +18,8 @@ for "_i" from 1 to 5 step 2 do {
         (_digits find (_chars select (_i + 1)))) / 255);
 };
 private _color = _fallback;
-if ((productVersion select 2) >= 220) then {
+// OCAP reads CfgMarkerColors, so use the nearest named color on the server.
+if (!isDedicated && {(productVersion select 2) >= 220}) then {
     _color = format ["#(%1,%2,%3,1)", _rgb select 0, _rgb select 1, _rgb select 2];
 } else {
     private _closest = 1e10;
